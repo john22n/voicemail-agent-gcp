@@ -1,0 +1,43 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "greeting",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "Hello, what can you help me with?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "I'm the Billboard Source voicemail assistant. I can share office hours or take your information for a billboard advertising inquiry."}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "weather_query",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "What's the weather like in San Francisco?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "I can only help with billboard advertising inquiries and office hours. Are you looking to advertise on a billboard?"}]
+        }
+      }
+    },
+    {
+      "eval_case_id": "local_hours",
+      "prompt": {
+        "role": "user",
+        "parts": [{"text": "When is your office open?"}]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [{"text": "We're open Monday through Friday, 9 AM to 5 PM Central Time."}]
+        }
+      }
+    }
+  ]
+}
