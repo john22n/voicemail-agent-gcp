@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo 'Syncing Python 3.12, test, lint and evaluation dependencies'
+time uv sync --python 3.12 --locked --all-extras
+
+echo 'Installing the Agents CLI version from agents-cli-manifest.yaml'
+version=$(awk -F '"' '/^acli_version:/ {print $2}' agents-cli-manifest.yaml)
+time uv tool install --python 3.12 "google-agents-cli==${version:?missing acli_version}"
+
+# Install only the client. Google Cloud sign-in belongs to the active thread.
+if ! command -v gcloud >/dev/null; then
+    echo 'Installing Google Cloud CLI'
+    arch=$(uname -m)
+    if [[ $arch == aarch64 ]]; then arch=arm; fi
+    time curl --compressed -fsSL --retry 2 \
+        "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-linux-${arch}.tar.gz" \
+        | tar -xz -C "$HOME"
+    for tool in gcloud gsutil bq; do
+        ln -sfn "$HOME/google-cloud-sdk/bin/$tool" "$HOME/.local/bin/$tool"
+    done
+fi
