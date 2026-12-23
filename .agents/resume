@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Check the snapshot without syncing dependencies or contacting cloud services.
+command -v uv agents-cli gcloud
+.venv/bin/python --version
