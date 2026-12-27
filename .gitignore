@@ -106,7 +106,10 @@ celerybeat.pid
 
 # Environments
 .env
+.env.*
 !.env.example
+!.env.sample
+!.env.template
 .venv
 .venv*
 env/
@@ -204,7 +207,6 @@ tests/load_test/.results/*.csv
 .locust_env
 my_env.tfvars
 .saved_chats
-.env
 .google-agents-cli/
 /artifacts/
 deployment_metadata.json.lock
@@ -216,6 +218,10 @@ tools/a2a-inspector/
 *.pem
 *-key.json
 credentials*.json
+application_default_credentials.json
+service-account*.json
+*.p12
+*.pfx
 
 # Files `scaffold enhance` moved aside from a repo it adopted.
 /.agents-cli-original/
